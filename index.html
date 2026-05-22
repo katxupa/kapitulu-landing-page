@@ -28,7 +28,21 @@
           Biblioteka p2p na Kriolu. Sem servidor, sem konta.
         </p>
 
-        <div class="downloads">
+        <section class="countdown" aria-live="polite">
+          <p class="countdown-label">Lansamentu na</p>
+          <div class="countdown-grid">
+            <div><b id="cd-d">--</b><i>dia</i></div>
+            <div class="sep" aria-hidden="true">:</div>
+            <div><b id="cd-h">--</b><i>ora</i></div>
+            <div class="sep" aria-hidden="true">:</div>
+            <div><b id="cd-m">--</b><i>min</i></div>
+            <div class="sep" aria-hidden="true">:</div>
+            <div><b id="cd-s">--</b><i>seg</i></div>
+          </div>
+          <p class="countdown-date">23 di Maiu &middot; 18:00 CVT</p>
+        </section>
+
+        <div class="downloads" hidden>
           <a class="btn" href="https://drive.google.com/REPLACE_WITH_WINDOWS_SHARE_LINK" target="_blank" rel="noopener">
             <span class="btn-stack">
               <b>Download for Windows</b>
@@ -49,5 +63,37 @@
         </p>
       </div>
     </main>
+
+    <script>
+      // Release target — Cape Verde Time (UTC-1), no DST
+      const RELEASE = new Date('2026-05-23T18:00:00-01:00').getTime();
+
+      const $d = document.getElementById('cd-d');
+      const $h = document.getElementById('cd-h');
+      const $m = document.getElementById('cd-m');
+      const $s = document.getElementById('cd-s');
+      const $countdown = document.querySelector('.countdown');
+      const $downloads = document.querySelector('.downloads');
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function tick() {
+        const delta = RELEASE - Date.now();
+        if (delta <= 0) {
+          $countdown.hidden = true;
+          $downloads.hidden = false;
+          clearInterval(timer);
+          return;
+        }
+        const sec = Math.floor(delta / 1000);
+        $d.textContent = pad(Math.floor(sec / 86400));
+        $h.textContent = pad(Math.floor((sec % 86400) / 3600));
+        $m.textContent = pad(Math.floor((sec % 3600) / 60));
+        $s.textContent = pad(sec % 60);
+      }
+
+      tick();
+      const timer = setInterval(tick, 1000);
+    </script>
   </body>
 </html>
