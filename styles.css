@@ -47,6 +47,7 @@ html, body {
   font-feature-settings: 'tnum' 1, 'ss01' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* Paper-grain noise overlay — palpable per-screen, invisible per-pixel */
@@ -264,6 +265,7 @@ body.paper::before {
   flex-direction: column;
   gap: 2px;
   text-align: left;
+  min-width: 0;
 }
 
 .btn b {
@@ -325,4 +327,24 @@ body.paper::before {
   .title { font-size: clamp(40px, 12vw, 60px); }
   .sub { font-size: 18px; margin-bottom: var(--s-32); }
   .downloads { margin-bottom: var(--s-32); }
+
+  .btn { padding: var(--s-20) var(--s-20); gap: var(--s-12); }
+  .btn b { font-size: 15px; }
+  .btn i { font-size: 11px; }
+
+  .countdown { padding: var(--s-20) 0; margin-bottom: var(--s-32); }
+  .countdown-grid { gap: var(--s-8); justify-content: space-between; }
+  .countdown-grid > div { min-width: 0; flex: 1; }
+  .countdown-grid b { font-size: clamp(28px, 9vw, 40px); }
+  .countdown-grid i { font-size: 10px; letter-spacing: 0.08em; }
+  .countdown-grid .sep { font-size: 24px; padding-top: 2px; }
+}
+
+@media (max-width: 360px) {
+  .stage { padding: var(--s-20) var(--s-12); }
+  .btn { padding: var(--s-12) var(--s-12); }
+  .btn b { font-size: 14px; }
+  .countdown-grid { gap: var(--s-4); }
+  .countdown-grid .sep { font-size: 20px; }
+  .countdown-grid b { font-size: 26px; }
 }
